@@ -5,64 +5,92 @@ const CORRECT_PASSWORD = 'budapest2026';
 const STORAGE_KEY = 'hotel-login';
 
 /* элементы для дальнейших действий */
-const form = document.querySelector('#auth-form');
-const emailInput = document.querySelector('.field');   
-const passwordInput = document.querySelector('.password');
-const loginButton = document.querySelector('.btn-login');
-const googleButton = document.querySelector('.btn-google');
-const forgotLink = document.querySelector('.link-forgot');
-const rememberBox = document.querySelector('.remember input');
+const form = /** @type {HTMLElement} */ (document.querySelector('#auth-form'));
+const emailInput = /** @type {HTMLInputElement} */ (document.querySelector('.field'));
+const passwordInput = /** @type {HTMLInputElement} */ (document.querySelector('.password'));
+const loginButton = /** @type {HTMLButtonElement} */ (document.querySelector('.btn-login'));
+const googleButton = /** @type {HTMLButtonElement} */ (document.querySelector('.btn-google'));
+const forgotLink = /** @type {HTMLAnchorElement} */ (document.querySelector('.link-forgot'));
+const rememberBox = /** @type {HTMLInputElement} */ (document.querySelector('.remember input'));
 
 const messageBox = document.createElement('p');
 messageBox.className = 'form-message';
 form.insertBefore(messageBox, loginButton);
 
 /* валидация полей */
+/**
+ * @param {string} value
+ * @returns {boolean}
+ */
 const isEmail = (value) => {
   const at = value.indexOf('@');
   const dot = value.indexOf('.', at + 1);
   return at > 0 && dot > at + 1 && dot < value.length - 1;
 };
 
+/**
+ * @param {string} value
+ * @returns {boolean}
+ */
 const isPhone = (value) => {
   const digits = value.replace(/\D/g, '');
   return digits.length === 11;
 };
 
+/**
+ * @param {string} value
+ * @returns {boolean}
+ */
 const isPasswordValid = (value) =>
   value.length >= 8 && value.split('').some((ch) => ch >= '0' && ch <= '9');
 
+/**
+ * @param {string} value
+ * @returns {string}
+ */
 const normalizeLogin = (value) => {
   const cleaned = value.trim().toLowerCase();
   return isPhone(cleaned) ? cleaned.replace(/\D/g, '') : cleaned;
 };
 
 /* вывод */
+/**
+ * @param {string} text
+ * @param {'error' | 'success' | 'info'} type
+ * @returns {void}
+ */
 const showMessage = (text, type) => {
   messageBox.textContent = text;
   messageBox.className = `form-message form-message-${type}`;
 };
 
+/** @returns {void} */
 const clearMessage = () => {
   messageBox.textContent = '';
   messageBox.className = 'form-message';
 };
 
 /* хранение данных */
+/**
+ * @param {string} login
+ * @returns {void}
+ */
 const saveLogin = (login) => {
   const storage = rememberBox.checked ? localStorage : sessionStorage;
   storage.setItem(STORAGE_KEY, login);
 };
 
+/** @returns {void} */
 const restoreLogin = () => {
   const saved = localStorage.getItem(STORAGE_KEY) ||
                 sessionStorage.getItem(STORAGE_KEY);
   if (saved === null) return;
-  emailInput.value = saved; 
+  emailInput.value = saved;
   showMessage(`Мы вас запомнили: ${saved}. Осталось ввести пароль.`, 'info');
 };
 
 /* проверка данных */
+/** @returns {void} */
 function handleLogin() {
   const login = emailInput.value.trim();
   const password = passwordInput.value;
@@ -99,6 +127,10 @@ function handleLogin() {
 /* обработчики событий */
 loginButton.addEventListener('click', handleLogin);
 
+/**
+ * @param {KeyboardEvent} event
+ * @returns {void}
+ */
 const onEnter = (event) => {
   if (event.key === 'Enter') handleLogin();
 };
@@ -136,10 +168,10 @@ googleButton.addEventListener('click', () => {
   showMessage('Вход через Google подключим в следующей версии.', 'info');
 });
 
-/* пасхалка портрет*/
-const eggBox = document.querySelector('.easter-egg');
-const eggImg = document.querySelector('.egg-img');
-const eggText = document.querySelector('.egg-text');
+/* пасхалка портрет */
+const eggBox = /** @type {HTMLElement} */ (document.querySelector('.easter-egg'));
+const eggImg = /** @type {HTMLElement} */ (document.querySelector('.egg-img'));
+const eggText = /** @type {HTMLElement} */ (document.querySelector('.egg-text'));
 
 eggBox.addEventListener('click', () => {
   eggImg.hidden = !eggImg.hidden;
