@@ -136,5 +136,15 @@ googleButton.addEventListener('click', () => {
   showMessage('Вход через Google подключим в следующей версии.', 'info');
 });
 
+/* пасхалка портрет*/
+const eggBox = document.querySelector('.easter-egg');
+const eggImg = document.querySelector('.egg-img');
+const eggText = document.querySelector('.egg-text');
+
+eggBox.addEventListener('click', () => {
+  eggImg.hidden = !eggImg.hidden;
+  eggText.hidden = !eggText.hidden;
+});
+
 /* сохранённый логин если он есть */
 restoreLogin();
