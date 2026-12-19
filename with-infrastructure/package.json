@@ -5,7 +5,9 @@
   "main": "third.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "serve": "vite",
+    "build": "vite build"
   },
   "engines": {
     "node": "26.15.1",
@@ -16,6 +18,7 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
   }
 }
