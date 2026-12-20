@@ -15,14 +15,13 @@ const rememberBox = /** @type {HTMLInputElement} */ (document.querySelector('.re
 
 const messageBox = document.createElement('p');
 messageBox.className = 'form-message';
-form.insertBefore(messageBox, loginButton);
 
 /* валидация полей */
 /**
  * @param {string} value
  * @returns {boolean}
  */
-const isEmail = (value) => {
+export const isEmail = (value) => {
   const at = value.indexOf('@');
   const dot = value.indexOf('.', at + 1);
   return at > 0 && dot > at + 1 && dot < value.length - 1;
@@ -32,7 +31,7 @@ const isEmail = (value) => {
  * @param {string} value
  * @returns {boolean}
  */
-const isPhone = (value) => {
+export const isPhone = (value) => {
   const digits = value.replace(/\D/g, '');
   return digits.length === 11;
 };
@@ -41,14 +40,14 @@ const isPhone = (value) => {
  * @param {string} value
  * @returns {boolean}
  */
-const isPasswordValid = (value) =>
+export const isPasswordValid = (value) =>
   value.length >= 8 && value.split('').some((ch) => ch >= '0' && ch <= '9');
 
 /**
  * @param {string} value
  * @returns {string}
  */
-const normalizeLogin = (value) => {
+export const normalizeLogin = (value) => {
   const cleaned = value.trim().toLowerCase();
   return isPhone(cleaned) ? cleaned.replace(/\D/g, '') : cleaned;
 };
@@ -82,7 +81,8 @@ const saveLogin = (login) => {
 
 /** @returns {void} */
 const restoreLogin = () => {
-  const saved = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+  const saved = localStorage.getItem(STORAGE_KEY) ||
+                sessionStorage.getItem(STORAGE_KEY);
   if (saved === null) return;
   emailInput.value = saved;
   showMessage(`Мы вас запомнили: ${saved}. Осталось ввести пароль.`, 'info');
@@ -111,8 +111,8 @@ function handleLogin() {
     return;
   }
 
-  const ok =
-    normalizeLogin(login) === normalizeLogin(CORRECT_LOGIN) && password === CORRECT_PASSWORD;
+  const ok = normalizeLogin(login) === normalizeLogin(CORRECT_LOGIN) &&
+             password === CORRECT_PASSWORD;
 
   if (!ok) {
     showMessage('Неверный логин или пароль.', 'error');
@@ -123,56 +123,79 @@ function handleLogin() {
   showMessage(`Добро пожаловать! Мсье Густаво рад приветствовать вас, ${login}!`, 'success');
 }
 
-/* обработчики событий */
-loginButton.addEventListener('click', handleLogin);
-
+/* обработчики */
 /**
  * @param {KeyboardEvent} event
  * @returns {void}
  */
-const onEnter = (event) => {
+function onEnter(event) {
   if (event.key === 'Enter') handleLogin();
-};
-emailInput.addEventListener('keydown', onEnter);
-passwordInput.addEventListener('keydown', onEnter);
+}
 
-emailInput.addEventListener('input', () => {
+/** @returns {void} */
+function handleEmailInput() {
   const value = emailInput.value.trim();
   const ok = value !== '' && (isEmail(value) || isPhone(value));
   emailInput.classList.toggle('field-ok', ok);
   emailInput.classList.toggle('field-error', value !== '' && !ok);
   if (value !== '') clearMessage();
-});
+}
 
-passwordInput.addEventListener('blur', () => {
+/** @returns {void} */
+function handlePasswordBlur() {
   const value = passwordInput.value;
   if (value !== '' && !isPasswordValid(value)) {
     showMessage('Пароль слишком простой: минимум 8 символов и цифра.', 'error');
   }
-});
+}
 
-rememberBox.addEventListener('change', () => {
+/** @returns {void} */
+function handleRememberChange() {
   showMessage(rememberBox.checked ? 'Запомнили вас!' : 'Не будем запоминать.', 'info');
-});
+}
 
-forgotLink.addEventListener('click', (event) => {
+/**
+ * @param {MouseEvent} event
+ * @returns {void}
+ */
+function handleForgotClick(event) {
   event.preventDefault();
   showMessage('В демо-версии восстановление пароля не работает.', 'info');
-});
+}
 
-googleButton.addEventListener('click', () => {
+/** @returns {void} */
+function handleGoogleClick() {
   showMessage('Вход через Google подключим в следующей версии.', 'info');
-});
+}
 
-/* пасхалка портрет */
-const eggBox = /** @type {HTMLElement} */ (document.querySelector('.easter-egg'));
-const eggImg = /** @type {HTMLElement} */ (document.querySelector('.egg-img'));
-const eggText = /** @type {HTMLElement} */ (document.querySelector('.egg-text'));
+/**
+ * @param {HTMLElement} img
+ * @param {HTMLElement} text
+ * @returns {void}
+ */
+function toggleEasterEgg(img, text) {
+  img.hidden = !img.hidden;
+  text.hidden = !text.hidden;
+}
 
-eggBox.addEventListener('click', () => {
-  eggImg.hidden = !eggImg.hidden;
-  eggText.hidden = !eggText.hidden;
-});
+if (form && emailInput && passwordInput && loginButton && googleButton && forgotLink && rememberBox) {
+  form.insertBefore(messageBox, loginButton);
 
-/* сохранённый логин если он есть */
-restoreLogin();
+  loginButton.addEventListener('click', handleLogin);
+  emailInput.addEventListener('keydown', onEnter);
+  passwordInput.addEventListener('keydown', onEnter);
+  emailInput.addEventListener('input', handleEmailInput);
+  passwordInput.addEventListener('blur', handlePasswordBlur);
+  rememberBox.addEventListener('change', handleRememberChange);
+  forgotLink.addEventListener('click', handleForgotClick);
+  googleButton.addEventListener('click', handleGoogleClick);
+
+  const eggBox = /** @type {HTMLElement} */ (document.querySelector('.easter-egg'));
+  const eggImg = /** @type {HTMLElement} */ (document.querySelector('.egg-img'));
+  const eggText = /** @type {HTMLElement} */ (document.querySelector('.egg-text'));
+  if (eggBox && eggImg && eggText) {
+    eggBox.addEventListener('click', () => toggleEasterEgg(eggImg, eggText));
+  }
+
+  restoreLogin();
+}
