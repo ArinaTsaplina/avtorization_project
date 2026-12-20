@@ -7,12 +7,12 @@
 
 /* цвета для дальнейшей работы */
 :root {
-  --pink: #F2C6C2;
-  --red: #8E2434;
-  --purple: #9B6A9E;
-  --yellow: #E0A82E;
-  --brown: #3B2A2A;
-  --white: #FDFBF7;
+  --pink: #f2c6c2;
+  --red: #8e2434;
+  --purple: #9b6a9e;
+  --yellow: #e0a82e;
+  --brown: #3b2a2a;
+  --white: #fdfbf7;
 }
 
 /* база страницы */
@@ -25,14 +25,19 @@ body {
   min-height: 100vh;
 }
 
-h2, p {
+h2,
+p {
   font-weight: normal;
 }
 
 /* шапка сайта и keyframe анимация фона */
 @keyframes shimmer {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
 }
 
 .header {
@@ -70,7 +75,7 @@ main {
   align-items: center;
   padding: 40px 20px;
   background-color: var(--pink);
-  background-image: url("fon.jpg");
+  background-image: url('fon.jpg');
   background-size: cover;
   background-position: center;
 }
@@ -111,7 +116,9 @@ main {
   color: var(--brown);
   background-color: #fff;
   outline: none;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .field::placeholder {
@@ -149,7 +156,7 @@ main {
   user-select: none;
 }
 
-.remember input[type="checkbox"] {
+.remember input[type='checkbox'] {
   width: 18px;
   height: 18px;
   accent-color: var(--red);
@@ -167,7 +174,9 @@ main {
   font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.1s ease;
+  transition:
+    background-color 0.3s ease,
+    transform 0.1s ease;
 }
 
 .btn-login {
@@ -177,16 +186,24 @@ main {
   letter-spacing: 1px;
 }
 
-.btn-login:hover { background-color: #6b1c27; }
-.btn-login:active { transform: scale(0.98); }
+.btn-login:hover {
+  background-color: #6b1c27;
+}
+.btn-login:active {
+  transform: scale(0.98);
+}
 
 .btn-google {
   background-color: var(--yellow);
   color: var(--brown);
 }
 
-.btn-google:hover { background-color: #c99628; }
-.btn-google:active { transform: scale(0.98); }
+.btn-google:hover {
+  background-color: #c99628;
+}
+.btn-google:active {
+  transform: scale(0.98);
+}
 
 /* разделитель или */
 .divider {
@@ -276,8 +293,13 @@ main {
     padding: 16px;
     font-size: 0.9rem;
   }
-  .easter-egg { height: 180px; }
-  .egg-text { padding: 16px; font-size: 0.4rem; }
+  .easter-egg {
+    height: 180px;
+  }
+  .egg-text {
+    padding: 16px;
+    font-size: 0.4rem;
+  }
 }
 
 /* пасхалка */
@@ -299,8 +321,12 @@ main {
   transition: transform 0.2s ease;
 }
 
-.easter-egg:hover { transform: scale(1.02); }
-.easter-egg:active { transform: scale(0.98); }
+.easter-egg:hover {
+  transform: scale(1.02);
+}
+.easter-egg:active {
+  transform: scale(0.98);
+}
 
 .egg-img {
   width: 100%;
@@ -332,7 +358,9 @@ body::before {
   background-image:
     radial-gradient(circle, rgba(255, 255, 255, 0.95) 2.5px, transparent 2.5px),
     radial-gradient(circle, rgba(255, 255, 255, 0.7) 1.5px, transparent 1.5px);
-  background-size: 60px 80px, 40px 50px;
+  background-size:
+    60px 80px,
+    40px 50px;
   animation: snowfall-1 8s linear infinite;
 }
 
@@ -340,18 +368,38 @@ body::after {
   background-image:
     radial-gradient(circle, rgba(255, 255, 255, 0.6) 1px, transparent 1px),
     radial-gradient(circle, rgba(255, 255, 255, 0.4) 2px, transparent 2px);
-  background-size: 30px 40px, 70px 90px;
+  background-size:
+    30px 40px,
+    70px 90px;
   animation: snowfall-2 5s linear infinite;
 }
 
 @keyframes snowfall-1 {
-  from { background-position: 0 0, 0 0, 0 0; }
-  to   { background-position: 0 80px, 0 50px, 0 110px; }
+  from {
+    background-position:
+      0 0,
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      0 80px,
+      0 50px,
+      0 110px;
+  }
 }
 
 @keyframes snowfall-2 {
-  from { background-position: 0 0, 0 0; }
-  to   { background-position: 0 40px, 0 90px; }
+  from {
+    background-position:
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      0 40px,
+      0 90px;
+  }
 }
 
 /* валидация */
@@ -382,5 +430,9 @@ body::after {
   border: 1px solid var(--yellow);
 }
 
-.field-ok { border-color: var(--purple); }
-.field-error { border-color: var(--red); }
+.field-ok {
+  border-color: var(--purple);
+}
+.field-error {
+  border-color: var(--red);
+}

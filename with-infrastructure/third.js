@@ -82,8 +82,7 @@ const saveLogin = (login) => {
 
 /** @returns {void} */
 const restoreLogin = () => {
-  const saved = localStorage.getItem(STORAGE_KEY) ||
-                sessionStorage.getItem(STORAGE_KEY);
+  const saved = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
   if (saved === null) return;
   emailInput.value = saved;
   showMessage(`Мы вас запомнили: ${saved}. Осталось ввести пароль.`, 'info');
@@ -112,8 +111,8 @@ function handleLogin() {
     return;
   }
 
-  const ok = normalizeLogin(login) === normalizeLogin(CORRECT_LOGIN) &&
-             password === CORRECT_PASSWORD;
+  const ok =
+    normalizeLogin(login) === normalizeLogin(CORRECT_LOGIN) && password === CORRECT_PASSWORD;
 
   if (!ok) {
     showMessage('Неверный логин или пароль.', 'error');
@@ -153,10 +152,7 @@ passwordInput.addEventListener('blur', () => {
 });
 
 rememberBox.addEventListener('change', () => {
-  showMessage(
-    rememberBox.checked ? 'Запомнили вас!' : 'Не будем запоминать.',
-    'info'
-  );
+  showMessage(rememberBox.checked ? 'Запомнили вас!' : 'Не будем запоминать.', 'info');
 });
 
 forgotLink.addEventListener('click', (event) => {
